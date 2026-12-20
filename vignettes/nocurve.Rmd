@@ -12,6 +12,6 @@ Use `noc_fit(y, method = "NOC")` to fit NOC to a finite response vector
 shared empirical Bayes baseline EB0, and its matched comparison RAW.
 The fitted values follow the original order of the observations.
 
-The source repository contains the scripts for the manuscript's four
-simulation scenarios and the fixed Raman split. Its README explains
-the commands and inputs.
+The [paper guide](https://github.com/byuzbasi/nocurve/tree/main/reproduce/paper)
+covers the two function families, the Raman split and the terahertz pulse.
+It includes a route from saved estimates to the tables and figures.

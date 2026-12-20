@@ -50,9 +50,9 @@ Gaussian noise. The fitted priors and selected strength are learned from
 the observed signal. Numerical checks certify the specified calculation.
 The simulation evaluates curve estimation error on the original grid.
 
-## Native context strengths across 100 replicates
+## Development example with four fixed curves
 
-Each row summarizes 100 selected strengths. The interval brackets the
+These four curves preceded the independent-function study. Each row summarizes 100 selected strengths. The interval brackets the
 first and third quartiles. The two rightmost columns count exact
 endpoint selections. A range minimum printed as 0.000 may be positive
 before rounding. EB0 fixes $\omega=0$ by definition.
@@ -68,5 +68,5 @@ before rounding. EB0 fixes $\omega=0$ by definition.
 | C4 | NOC | 0.169 [0.076, 0.309] | [0.000, 1.000] | 13 | 1 |
 | C4 | RAW | 0.655 [0.515, 0.831] | [0.328, 1.000] | 0 | 15 |
 
-The simulation command writes the full records to `tuning.csv` in the
+The earlier four-curve simulation command writes the full records to `tuning.csv` in the
 chosen output directory.
