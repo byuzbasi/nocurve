@@ -30,11 +30,26 @@ The first command checks the 7,200-row design and [file manifest](checksums.tsv)
 
 In **Figure 1(a)**, each colored curve averages ten separately tuned estimates of one function. Gray shows the true curve. **Figure 1(b)** uses all 40 functions in each family at G05. Each bar extends two paired Monte Carlo standard errors on each side of the mean. Negative differences favor NOC. Both regional contributions use the full grid size as the denominator. The difference compares the separately tuned estimators.
 
-In **Figure 2**, gray shows the measured input. The insets use the same fitted samples as the main panels. Panel (a) enlarges the first Raman peak. In panel (b), the left inset shows the main peak near 5.70 ps. The right inset shows the subsequent oscillations from 6.0 to 8.5 ps. The pulse is plotted in millivolts. The test averages serve as references for Tables 7 and 8 and are omitted from the plots.
+In **Figure 2**, gray shows the measured input. The insets show the eight estimates at the original sample locations. Panel (a) enlarges the first Raman peak. Panel (b) shows the full terahertz pulse in millivolts. The left inset shows four delays around the main peak at 5.70 ps, where RAW and NOC nearly coincide. The right inset shows nine delays spanning two troughs between 6.30 and 6.71 ps. The held-out averages are the references for Tables 7 and 8 and are omitted from the plots.
 
 Tables 7 and 8 report MSE, RMSE, MAE and MAXAE in the same method order. Bold values identify column minima before rounding. The Raman errors use intensity units and the terahertz errors use microvolts, with squared units for MSE.
 
-The [figure code](lib/figures.R) draws all eight methods with one legend per figure. Include both EPS files at full width without cropping. Device headers and typography can vary across R versions. The LaTeX table bodies use booktabs and multirow.
+The [figure code](lib/figures.R) uses one legend per figure, black serif labels and a consistent color and line pattern for each estimator. Include both EPS files at full width without cropping. The article artwork was rendered with R 4.6.2. Device headers and typography can vary across R versions. The LaTeX table bodies use booktabs and multirow.
+
+For optional 300 dpi PNG previews, run the following from the repository root after rendering the EPS files. This requires Ghostscript (`gs`) and a new preview directory.
+
+```sh
+(
+  set -eu
+  mkdir results-displays/previews
+  for name in figure_1_simulation figure_2_applications
+  do
+    gs -q -dSAFER -dBATCH -dNOPAUSE -dTextAlphaBits=4 -dGraphicsAlphaBits=4 \
+      -dEPSCrop -r300 -sDEVICE=png16m \
+      -sOutputFile="results-displays/previews/$name.png" "results-displays/$name.eps"
+  done
+)
+```
 
 ### Evidence behind the comparison
 
