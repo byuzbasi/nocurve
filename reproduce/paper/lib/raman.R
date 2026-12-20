@@ -18,7 +18,3 @@ errors <- abs(estimates-spectra$reference_mean)
 loss <- data.frame(method=app_keys,MSE=colMeans(errors^2),RMSE=sqrt(colMeans(errors^2)),
                    MAE=colMeans(errors),MAXAE=apply(errors,2L,max))
 application_table(file.path(dest,"raman_case_metrics.tex"),loss,1,rep(4L,4))
-application_plot(file.path(dest,"raman_case.eps"),spectra$raman_shift,spectra$observed,
-                 estimates,spectra$reference_mean,1,"Stored Raman coordinate","Intensity",
-                 "Estimate minus reference (intensity units)",seq(200,1800,200),
-                 c(200,900,1600),rep(15,8))

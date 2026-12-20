@@ -23,6 +23,3 @@ diagnostics <- list(half_peak_ps=raw$ps[apply(halves,2,which.max)],
                     NOC_worst_error_share=max(err$NOC^2)/sum(err$NOC^2))
 dput(diagnostics,file=file.path(dest,"pulse_checks.txt"))
 application_table(file.path(dest,"pulse.tex"),loss,1e6,c(2L,3L,3L,2L))
-application_plot(file.path(dest,"pulse.eps"),pred$ps,pred$input,as.matrix(pred[keys]),
-                 ref,1000,"Delay (ps)","Voltage (mV)","Estimate minus reference (mV)",
-                 seq(0,12,2),c(0,6,12),c(rep(1.4,7),6))

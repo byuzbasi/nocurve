@@ -22,5 +22,8 @@ source(file.path(paper,"lib","applications.R"))
 for(section in c("families","raman","pulse")) {
   source(file.path(paper,"lib",paste0(section,".R")),local=new.env(parent=globalenv()))
 }
-stopifnot(length(list.files(dest,pattern="[.]tex$"))==6L,length(list.files(dest,pattern="[.]eps$"))==3L)
-cat("Rendered Tables 3-8 and Figures 1-3 from saved values. No fits or draws.\n")
+source(file.path(paper,"lib","figures.R"),local=new.env(parent=globalenv()))
+stopifnot(length(list.files(dest,pattern="[.]tex$"))==6L,
+          setequal(list.files(dest,pattern="[.]eps$"),
+                   c("figure_1_simulation.eps","figure_2_applications.eps")))
+cat("Rendered Tables 3-8 and Figures 1-2 from saved values. No fits or draws.\n")

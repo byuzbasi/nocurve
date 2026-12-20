@@ -60,43 +60,6 @@ rows <- lapply(names(labels),function(k) c(labels[k],sapply(c("O","P","D"),funct
 emit("components",rows,c("Contrast","Trains (O)","Peaks (P)","O $-$ P"))
 emit("bounds",h,c("Law","Bound","Estimate","Jackknife SE","Minimum","Maximum"),1)
 
-vm_curves <- function(curves,file) {
-  postscript(file,width=11,height=6.8,horizontal=FALSE,onefile=FALSE,paper="special",pointsize=11)
-  on.exit(dev.off())
-  layout(rbind(c(1,1),c(2,3),c(4,5)),heights=c(.36,2,2))
-  par(mar=rep(0,4),family="Helvetica")
-  plot.new()
-  labels <- c("True mean","NOC","RAW","EB0","SMASH4","P-spline","Adaptive P-spline","Smoothing spline","Kernel")
-  cols <- c("#BCC3C9","#D62728","#228833","#A66A00","#7B3294","#00A6D6","#D45087","#233B8B","#7A4E2D")
-  lty <- c("solid","solid","44","13","4313","2262","3313","122212","51")
-  key <- legend("center",labels,col=cols,lty=lty,lwd=c(1.5,rep(1.05,8)),horiz=TRUE,bty="n",
-             cex=.88,seg.len=1.5,x.intersp=.4,text.width=strwidth(labels,cex=.88))
-  stopifnot(length(unique(key$text$y))==1L,key$rect$left>=par("usr")[1],
-            key$rect$left+key$rect$w<=par("usr")[2])
-  par(mar=c(3.2,4,2.2,1),mgp=c(1.9,.55,0),tcl=-.25,las=1)
-  for(fam in c("O","P"))for(j in 1:2) {
-    a <- curves[curves$family==fam&curves$j==j,]
-    mat <- as.matrix(a[c("truth",vf_methods)])
-    plot(a$x,a$truth,type="l",col=cols[1],lwd=1.6,xlab="x",ylab="Response",bty="l",
-      ylim=range(mat),main=sprintf("%s%02d",fam,j))
-    for(i in 9:2)lines(a$x,mat[,i],col=cols[i],lty=lty[i],lwd=1.05)
-  }
-}
-
-curves <- tab("curves")
-stopifnot(nrow(curves)==1024, all(table(curves$family,curves$j)==256))
-vf_methods <- names(names)
-eps <- file.path(dest,"mean_curves_print.eps")
-vm_curves(curves,eps)
-# Match the print typography, leaving the plotted coordinates untouched.
-ps <- readLines(eps)
-ps <- sub("^/Font1 findfont 7 s$", "/Font1 findfont 11 s", ps)
-ps <- sub("^/Font2 findfont 9 s$", "/Font2 findfont 13 s", ps)
-for(i in grep("(Response) .5 90 t",ps,fixed=TRUE)) {
-  x0 <- as.numeric(sub(" .*","",ps[i]))
-  ps[i] <- sub("^[^ ]+",sprintf("%.2f",x0-7),ps[i])
-}
-writeLines(ps,eps)
 pairs <- tab("pairs")
 pf <- tab("pair_functions")
 stopifnot(nrow(pairs)==400, nrow(pf)==80, all(table(pairs$family,pairs$j)==5),

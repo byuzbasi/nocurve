@@ -1,4 +1,4 @@
-# When Does Removing Shared Noise Improve Empirical Bayes Wavelet Shrinkage?
+# Contextual Empirical Bayes Wavelet Shrinkage: The Role of Shared Noise and Data-Driven Tuning
 
 ## Read the comparison
 
@@ -25,15 +25,16 @@ The first command checks the 7,200-row design and [file manifest](checksums.tsv)
 | Table 6 | `bounds.tex` | Local risk estimates and leave-one-function-out ranges |
 | Table 7 | `raman_case_metrics.tex` | Four errors against the mean of 16 Raman acquisitions |
 | Table 8 | `pulse.tex` | Four errors against the mean of 48 later terahertz scans |
-| Figure 1 | `mean_curves_print.eps` | Ten estimates averaged within each of the first two functions per family |
-| Figure 2 | `raman_case.eps` | Raman input, eight estimates and eight signed error curves |
-| Figure 3 | `pulse.eps` | Terahertz input, eight estimates and eight signed error curves |
+| Figure 1 | `figure_1_simulation.eps` | Mean curves for four examples and paired regional MSE differences for both families |
+| Figure 2 | `figure_2_applications.eps` | Raman spectrum and terahertz pulse with enlarged views of the fitted curves |
+
+In **Figure 1(a)**, each colored curve averages ten separately tuned estimates of one function. Gray shows the true curve. **Figure 1(b)** uses all 40 functions in each family at G05. Each bar extends two paired Monte Carlo standard errors on each side of the mean. Negative differences favor NOC. Both regional contributions use the full grid size as the denominator. The difference compares the separately tuned estimators.
+
+In **Figure 2**, gray shows the measured input. The insets use the same fitted samples as the main panels. Panel (a) enlarges the first Raman peak. In panel (b), the left inset shows the main peak near 5.70 ps. The right inset shows the subsequent oscillations from 6.0 to 8.5 ps. The pulse is plotted in millivolts. The test averages serve as references for Tables 7 and 8 and are omitted from the plots.
 
 Tables 7 and 8 report MSE, RMSE, MAE and MAXAE in the same method order. Bold values identify column minima before rounding. The Raman errors use intensity units and the terahertz errors use microvolts, with squared units for MSE.
 
-In Figures 2 and 3 the upper panel overlays all estimates on the input. The lower panels show each estimate minus the held-out mean at every recorded coordinate. The dot marks the largest absolute discrepancy. Figure 2 uses intensity units. Figure 3 uses millivolts throughout, with a wider vertical scale for the kernel error so the peak remains visible. The [shared renderer](lib/applications.R) expands the limits if needed for fresh results.
-
-Include each application EPS at full width without trimming. Figure 1 uses separate crops for the plot and legend. Device headers and typography can vary across R versions. The LaTeX table bodies use booktabs and multirow.
+The [figure code](lib/figures.R) draws all eight methods with one legend per figure. Include both EPS files at full width without cropping. Device headers and typography can vary across R versions. The LaTeX table bodies use booktabs and multirow.
 
 ### Evidence behind the comparison
 
