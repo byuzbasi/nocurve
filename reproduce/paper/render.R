@@ -18,6 +18,7 @@ if(length(args)==1L) {
   pulse_file <- file.path(args[4],"predictions.csv")
 }
 stopifnot(file.exists(raman_file),file.exists(pulse_file),dir.create(dest))
+source(file.path(paper,"lib","applications.R"))
 for(section in c("families","raman","pulse")) {
   source(file.path(paper,"lib",paste0(section,".R")),local=new.env(parent=globalenv()))
 }

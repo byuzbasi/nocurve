@@ -23,13 +23,17 @@ The first command checks the 7,200-row design and [file manifest](checksums.tsv)
 | Table 4 | `conditions.tex` | Mean strengths, savings, costs and differences in all 18 cells |
 | Table 5 | `components.tex` | Both orders of changing context and strength, with the between-family contrast |
 | Table 6 | `bounds.tex` | Local risk estimates and leave-one-function-out ranges |
-| Table 7 | `raman_case_metrics.tex` | One Raman training spectrum and one mean test reference |
-| Table 8 | `pulse.tex` | One terahertz input and one mean test reference |
+| Table 7 | `raman_case_metrics.tex` | Four errors against the mean of 16 Raman acquisitions |
+| Table 8 | `pulse.tex` | Four errors against the mean of 48 later terahertz scans |
 | Figure 1 | `mean_curves_print.eps` | Ten estimates averaged within each of the first two functions per family |
-| Figure 2 | `raman_case.eps` | Raman intensities and eight estimates |
-| Figure 3 | `pulse.eps` | Terahertz scan, estimates and two residual traces |
+| Figure 2 | `raman_case.eps` | Raman input, eight estimates and eight signed error curves |
+| Figure 3 | `pulse.eps` | Terahertz input, eight estimates and eight signed error curves |
 
-The plots are EPS source artwork. The article crops the legend and plot regions of Figures 1 and 2 separately. Device headers and typography can vary across R versions. The LaTeX table bodies use booktabs and multirow.
+Tables 7 and 8 report MSE, RMSE, MAE and MAXAE in the same method order. Bold values identify column minima before rounding. The Raman errors use intensity units and the terahertz errors use microvolts, with squared units for MSE.
+
+In Figures 2 and 3 the upper panel overlays all estimates on the input. The lower panels show each estimate minus the held-out mean at every recorded coordinate. The dot marks the largest absolute discrepancy. Figure 2 uses intensity units. Figure 3 uses millivolts throughout, with a wider vertical scale for the kernel error so the peak remains visible. The [shared renderer](lib/applications.R) expands the limits if needed for fresh results.
+
+Include each application EPS at full width without trimming. Figure 1 uses separate crops for the plot and legend. Device headers and typography can vary across R versions. The LaTeX table bodies use booktabs and multirow.
 
 ### Evidence behind the comparison
 
