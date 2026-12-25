@@ -1,4 +1,10 @@
-# Contextual Empirical Bayes Wavelet Shrinkage: The Role of Shared Noise and Data-Driven Tuning
+# Earlier eight-method study
+
+For *Shared Noise and Tuning in Empirical Bayes Wavelet Denoising*, use the
+[current ten-method comparison](v52/README.md). The commands and table
+numbers below refer to the earlier manuscript with a single Raman location.
+
+## Contextual Empirical Bayes Wavelet Shrinkage
 
 ## Read the comparison
 

@@ -7,26 +7,30 @@ Both update the odds of activity from a common empirical Bayes baseline
 (EB0). RAW uses neighborhood energy directly. NOC first projects out
 the target direction to remove the shared noise component.
 
-## Contextual Empirical Bayes Wavelet Shrinkage: The Role of Shared Noise and Data-Driven Tuning
+## Shared Noise and Tuning in Empirical Bayes Wavelet Denoising
 
-The [paper guide](reproduce/paper/README.md) covers the independent-function
-study, a Raman spectrum and a terahertz pulse. The comparison asks what
-projection changes at a common strength and what happens after reselection.
-The function is the sampling unit for Monte Carlo uncertainty.
+Can removing shared noise help when the two methods choose their own tuning
+strengths? The [ten-method comparison](reproduce/paper/v52/README.md) examines
+this question using 80 independent functions, 699 Raman locations and a
+terahertz pulse. The primary comparisons use the global MAD noise scale
+for EB0, RAW and NOC. The Rice estimate is a separate sensitivity analysis.
 
-### Inspect the results without fitting
+### Rebuild the article displays
 
-From the repository root, use R with **digest**, **knitr** and **kableExtra**.
-Choose a new output directory. No package installation, data download or
-simulation takes place in these two commands.
+From the repository root, use R with `digest`, `knitr` and `kableExtra`.
+Choose a new output directory. These steps use the saved results and
+require neither model fitting nor network access.
 
 ```sh
-Rscript --vanilla reproduce/paper/study.R check
-Rscript --vanilla reproduce/paper/render.R results-displays
+Rscript --vanilla reproduce/paper/v52/render.R check
+Rscript --vanilla reproduce/paper/v52/render.R render results-v52
+Rscript --vanilla reproduce/paper/v52/render.R verify results-v52
 ```
 
-This produces the six numerical tables (3–8) and both combined EPS figures.
-Tables 1 and 2 describe methods. They are typeset directly in the article.
+These commands rebuild Tables 2–8 and Figures 1–2, then compare their
+checksums with the article files. Table 1 describes the estimators.
+The [earlier eight-method study](reproduce/paper/README.md) retains
+its original commands, numbering and single-location Raman example.
 
 ### Use the estimators
 
